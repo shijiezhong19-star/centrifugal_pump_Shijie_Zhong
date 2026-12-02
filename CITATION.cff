@@ -1,0 +1,15 @@
+
+cff-version: 1.2.0
+message: "If you use this software, please cite it as follows."
+title: "centrifugal_pump_Shijie_Zhong"
+abstract: "Open-source software for centrifugal pump hydraulic design, three-dimensional geometry modeling, STL geometry export, and OpenFOAM-based CFD simulation."
+type: software
+authors:
+  - family-names: Zhong
+    given-names: Shijie
+version: 1.0.1
+date-released: "2026-12-02"
+license: AGPL-3.0
+repository-code: "https://github.com/shijiezhong19-star/centrifugal_pump_Shijie_Zhong"
+url: "https://doi.org/10.5281/zenodo.24743848"
+doi: 10.5281/zenodo.24743848
