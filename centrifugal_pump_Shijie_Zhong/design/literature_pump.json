@@ -1,0 +1,97 @@
+{
+  "_README": [
+    "Literature pump geometry and duty. Each numeric entry has origin/source.",
+    "  origin == \"literature\"   : value from the paper; source cites location.",
+    "  origin == \"constructed\" : not given in the paper; source states the construction rule.",
+    "Hard constraint: D2, b2, beta2 taken from literature (no outlet redesign / check)."
+  ],
+
+  "literature": {
+    "title": "CFD simulation on centrifugal pump impeller with splitter blades",
+    "authors": "Rosa, H. M. P.; Emerick, B. S.",
+    "journal": "Revista Brasileira de Engenharia Agricola e Ambiental",
+    "year": 2020,
+    "volume": "24",
+    "issue": "1",
+    "pages": "3-7",
+    "doi": "10.1590/1807-1929/agriambi.v24n1p3-7",
+    "issn": "1807-1929",
+    "url": "http://www.scielo.br/pdf/rbeaa/v24n1/1415-4366-rbeaa-24-01-0003.pdf",
+    "table": "Table 1 - Main geometric parameters of the impeller",
+    "note": "Open access; Table 1 OCR'd from figure with column alignment check."
+  },
+
+  "operating": {
+    "n_rpm":      {"value": 1500.0, "origin": "literature", "source": "Rosa & Emerick (2020), Methods: impeller rotation 1500 rpm"},
+    "Q_m3s":      {"value": 0.014444444444444444, "origin": "literature", "source": "Rosa & Emerick (2020), 52 m3/h -> 52/3600 m3/s"},
+    "Q_m3h":      {"value": 52.0, "origin": "literature", "source": "Rosa & Emerick (2020), Methods"},
+    "medium":     {"value": "water", "origin": "literature", "source": "Rosa & Emerick (2020): water at 25 C"},
+    "T_C":        {"value": 25.0, "origin": "literature", "source": "Rosa & Emerick (2020), Methods"},
+    "rho_paper":  {"value": 997.0, "origin": "literature", "source": "Rosa & Emerick (2020): density 997 kg/m3"},
+    "g_ms2":      {"value": 9.80665, "origin": "literature", "source": "Rosa & Emerick (2020): g = 9.80665 m/s2"}
+  },
+
+  "boundary_conditions": {
+    "p_in_pa":   {"value": 101325.0, "origin": "literature", "source": "Rosa & Emerick (2020): static pressure 101325 Pa at inlet, mass flow at outlet"},
+    "bc_kind":   {"value": "inlet_static_pressure_plus_outlet_mass_flow", "origin": "literature", "source": "Rosa & Emerick (2020) CFD setup matches inlet-p + outlet-mass-flow"},
+    "p_out_pa":  {"value": null, "origin": "constructed", "source": "Paper outlet is mass flow (no p_out). Constructed for H_spec only: p_out = p_in + rho*g*H_design with H_design=31.27 m at Q=52 m3/h from original-impeller fit; not used as CFD BC."},
+    "wall":      {"value": "No Slip, roughness 100 micron", "origin": "literature", "source": "Rosa & Emerick (2020): No Slip, roughness 100 micrometers"},
+    "turbulence":{"value": "SST", "origin": "literature", "source": "Rosa & Emerick (2020): SST turbulence model"},
+    "rotation":  {"value": "all boundaries rotate except inlet", "origin": "literature", "source": "Rosa & Emerick (2020): MRF rotating at 1500 rpm except inlet"}
+  },
+
+  "impeller_geometry": {
+    "D2_mm":     {"value": 235.0,  "symbol_in_paper": "D5", "name": "Outlet diameter",   "origin": "literature", "source": "Rosa & Emerick (2020) Table 1, D5 = 235 mm"},
+    "b2_mm":     {"value": 15.3,   "symbol_in_paper": "b5", "name": "Outlet width",     "origin": "literature", "source": "Rosa & Emerick (2020) Table 1, b5 = 15.3 mm"},
+    "beta2_deg": {"value": 28.22,  "symbol_in_paper": "B5", "name": "Outlet blade angle","origin": "literature", "source": "Rosa & Emerick (2020) Table 1, B5 = 28.22 deg"},
+    "d1_mm":     {"value": 110.0,  "symbol_in_paper": "D4", "name": "Inlet diameter",   "origin": "literature", "source": "Rosa & Emerick (2020) Table 1, D4 = 110 mm"},
+    "beta1_deg": {"value": 39.0,   "symbol_in_paper": "B4", "name": "Inlet blade angle","origin": "literature", "source": "Rosa & Emerick (2020) Table 1, B4 = 39.0 deg"},
+    "n_blades":  {"value": 6,      "symbol_in_paper": "Z",  "name": "Number of blades", "origin": "literature", "source": "Rosa & Emerick (2020) Table 1, Z = 6"},
+    "t_max_mm":  {"value": 7.5,    "symbol_in_paper": "Bt", "name": "Blade thickness",  "origin": "user", "source": "Fixed pipeline: max thickness t_max = 7.5 mm."},
+    "d_hub_mm":  {"value": 20.0,   "symbol_in_paper": "Daxis", "name": "Axis diameter", "origin": "literature", "source": "Rosa & Emerick (2020) Table 1, Daxis = 20 mm"},
+
+    "theta_deg":       {"value": null, "origin": "free", "source": "Wrap is a free result of the blade-angle table. It is not imposed and does not rescale beta."},
+    "s_t":             {"value": 0.30, "origin": "constructed", "source": "Thickness law: max thickness at 30% chord (s_t=0.30), NACA half-thickness; t_max=7.5 mm."},
+    "t_te_ratio":      {"value": 0.6666666667, "origin": "user", "source": "Outlet/TE thickness 5 mm → t_te_ratio = 5/7.5 ≈ 0.6667."},
+    "beta1_tip_deg":   {"value": 39.0, "origin": "constructed", "source": "Only one inlet angle B4=39.0 given. No inlet twist: beta1_tip = beta1 = 39.0."},
+    "twist":           {"value": false, "origin": "constructed", "source": "Twist not given; set false."},
+    "d_beta_deg":      {"value": 0.0, "origin": "constructed", "source": "With twist=false, d_beta = 0."},
+    "dist_law":        {"value": 0, "origin": "constructed", "source": "0: beta(s) taken from beta_profile_deg table."},
+    "beta_profile_deg":{"value": null, "origin": "user", "source": "Camber from inlet metal hub 22.1 deg / shroud 15.5 deg to exit B5=28.22 deg. Literature B4=39 is not imposed."},
+    "split":           {"value": 0, "origin": "literature", "source": "Rosa & Emerick (2020) baseline 6-blade impeller (no splitters)."},
+    "m_cut1":          {"value": 0.0, "origin": "constructed", "source": "Unused when split=0."},
+    "m_cut2":          {"value": 0.0, "origin": "constructed", "source": "Unused when split=0."},
+    "k_split":         {"value": 0.0, "origin": "constructed", "source": "Unused when split=0."},
+
+    "hub":             {"value": null, "origin": "constructed", "source": "Meridional not given. build_geometry.build_meridional(): endpoints from Daxis/D4/D5/b5 (r_hub_in=10 mm, r_shroud_in=55 mm, r_out=117.5 mm, b2=15.3 mm), quarter-ellipse blend, z_axial = 0.26667*D2."},
+    "shroud":          {"value": null, "origin": "constructed", "source": "Same construction rule as hub."},
+    "z_axial_mm":      {"value": null, "origin": "constructed", "source": "z_axial = (z_hub_out + z_shroud_out)/2 = 0.26667*D2."}
+  },
+
+  "volute_geometry": {
+    "_README": "Volute not in literature; designed in code after impeller.",
+    "c_v":                     {"value": 0.92,  "origin": "constructed", "source": "pumpython.step7_volute default c_v=0.92"},
+    "gap_ratio":               {"value": 1.06,  "origin": "constructed", "source": "Base-circle ratio r3/R2 = 1.06 (DEFAULT_BASE_CIRCLE_RATIO)"},
+    "wrap_deg":                {"value": 340.0, "origin": "constructed", "source": "pumpython.step7_volute default wrap_deg=340"},
+    "shape":                   {"value": "circle", "origin": "constructed", "source": "pumpython.step7_volute default shape=circle"},
+    "vt2_source":              {"value": "1-D closed form", "origin": "constructed", "source": "No measured vt2; step7_volute uses 1-D closed form"}
+  },
+
+  "reference_head_curve": {
+    "_README": "Fig.3 H-Q fit lines for report comparison. x = Q [m3/h], y = blade head [m].",
+    "original_impeller": {"slope": -0.0893, "intercept": 35.914, "R2": 0.7634, "origin": "literature", "source": "Rosa & Emerick (2020) Fig.3 Original impeller y = -0.0893*x + 35.914, R2 = 0.7634"},
+    "outlet_splitter":   {"slope": -0.1187, "intercept": 34.393, "R2": 0.9816, "origin": "literature", "source": "Rosa & Emerick (2020) Fig.3 Outlet splitter (archive only; not designed here)"},
+    "inlet_splitter":    {"slope": -0.1488, "intercept": 37.099, "R2": 0.9974, "origin": "literature", "source": "Rosa & Emerick (2020) Fig.3 Inlet splitter (archive only; not designed here)"},
+    "H_design_m":        {"value": 31.27, "origin": "literature", "source": "Q=52 into original fit: -0.0893*52+35.914 = 31.27 m. Paper Eq.6 blade head (no disk friction/leakage)."}
+  },
+
+  "not_given_by_literature": [
+    "meridional hub/shroud polylines",
+    "blade wrap theta",
+    "thickness distribution (s_t, t_te_ratio, profile)",
+    "tip inlet angle beta1_tip (only B4 given)",
+    "cascade beta(s) distribution",
+    "incidence",
+    "all volute parameters (designed in code)"
+  ]
+}

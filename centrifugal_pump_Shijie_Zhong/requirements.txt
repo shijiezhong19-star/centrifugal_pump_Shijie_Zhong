@@ -1,0 +1,32 @@
+# ============================================================================
+# Project: Clear Edition
+# Author: Zhong Shijie
+# Description: Source code; out/volute/volute_design.json is kept so that
+#              figures/design_principle_figs.py can run before the volute step.
+# ============================================================================
+#
+# Python version: >= 3.9
+# Tested environments: Python 3.9.6, macOS arm64
+#
+# Installation:
+#   python3 -m pip install -r requirements.txt
+#
+# Core dependencies
+# ----------------------------------------------------------------------------
+# NumPy: geometry generation, mesh generation, OpenFOAM case preparation,
+# and post-processing.
+# Matplotlib, SciPy, Pillow: the figure scripts in figures/ (2-D/3-D contour
+# plotting, scattered-data interpolation, PNG cropping).
+numpy>=1.21
+matplotlib>=3.5
+scipy>=1.8
+Pillow>=9.0
+#
+# External software dependencies (not installable via pip)
+# ----------------------------------------------------------------------------
+# OpenFOAM v2606
+#   Used for case preparation and CFD simulations.
+#   The scripts invoke OpenFOAM through:
+#       openfoam2606 -c '...'
+#
+# ============================================================================
